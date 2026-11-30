@@ -1,0 +1,64 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "Miqat demo",
+    "author": "imsemoo",
+    "description": "Miqat Umrah and Hajj theme with its companion plugin and demo content."
+  },
+  "landingPage": "/",
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
+  "features": {
+    "networking": true,
+    "intl": true
+  },
+  "login": false,
+  "steps": [
+    {
+      "step": "setSiteLanguage",
+      "language": "ar"
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "url",
+        "url": "https://wayfindthemes.com/preview/miqat/zip.php?f=miqat-core.zip"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "url",
+        "url": "https://wayfindthemes.com/preview/miqat/zip.php?f=miqat.zip"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "wp-cli",
+      "command": "wp miqat demo import"
+    },
+    {
+      "step": "wp-cli",
+      "command": "wp post delete 1 --force"
+    },
+    {
+      "step": "wp-cli",
+      "command": "wp rewrite flush"
+    },
+    {
+      "step": "wp-cli",
+      "command": "wp user meta update admin show_admin_bar_front false"
+    }
+  ],
+  "siteOptions": {
+    "blogname": "ميقات",
+    "blogdescription": "برامج العمرة والحج"
+  }
+}
